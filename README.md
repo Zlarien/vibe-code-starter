@@ -1,113 +1,58 @@
 # Vibe Code Starter
 
-Generate a **production-ready prompt** from a one-sentence app idea, plus:
-- recommended stack,
-- ordered implementation steps,
-- monetization blueprint (**free with ads / €7 per month Pro**).
+A command line tool that turns a one-line app idea into a coding prompt, a stack list and ordered build steps, for beginners.
 
-This starter is built for **beginner vibe coders** using tools like Cursor, Lovable, or Bolt.
+```console
+$ npm start --silent -- "An app that helps freelancers send invoices automatically"
+{
+  "idea": "An app that helps freelancers send invoices automatically",
+  "targetAudience": "Beginner vibe coders",
+  "perfectPrompt": "You are a senior product engineer and pragmatic startup CTO.\n\nTask: Build ...",
+  "recommendedStack": [ "Next.js 15", "TypeScript", "Tailwind CSS", "Supabase", "Vercel", "PostHog" ],
+  "orderedSteps": [ "Define the smallest useful version (MVP) and one measurable user outcome.", ... ],
+  "monetization": { "freePlan": "Free tier with ads", "proPlan": "€7/month Pro (...)" }
+}
+```
 
-## Features actually implemented
+🇫🇷 Un outil en ligne de commande : vous décrivez une application en une phrase, il rend un prompt de code, une liste de technologies et des étapes dans l'ordre.
 
-- One-line idea input (CLI)
-- Prompt generation tuned for Cursor/Lovable/Bolt
-- Stack recommendation based on project intent keywords
-- Ordered execution plan (from MVP definition to deployment)
-- Monetization model embedded in output
-- Automated tests (`node:test`)
+## Try it
 
-## Quick start
+Node.js 20 or later, no dependency to install. Same commands on Windows and Linux.
 
-### Requirements
-- Node.js 20+
-
-### Install
 ```bash
-npm install
+git clone https://github.com/Zlarien/vibe-code-starter.git
+cd vibe-code-starter
+npm start --silent -- "A community app for beginner coders"
 ```
 
-### Run
-```bash
-npm start -- "An app that helps freelancers send invoices automatically"
+It prints JSON like the block above. Paste `perfectPrompt` into Cursor, Lovable or Bolt.
+
+## How it works
+
+No AI model is called: the prompt is a text template, and the stack is picked by keyword matching.
+
+```mermaid
+flowchart LR
+  A[One-line idea] --> B[cli.js]
+  B --> C[Input checks]
+  C --> D[Keyword match on stack]
+  D --> E[Prompt template]
+  E --> F[JSON output]
+```
+Read first: [src/index.js](src/index.js), [src/cli.js](src/cli.js), [test/generator.test.js](test/generator.test.js).
+
+## Tests
+
+```console
+$ npm test
+ℹ tests 3
+ℹ pass 3
+ℹ fail 0
 ```
 
-Input must be a **single line** sentence.
+## Limits
 
-You get a JSON payload containing:
-- `perfectPrompt`
-- `recommendedStack`
-- `orderedSteps`
-- `monetization`
-
-## Test tutorial (A to Z)
-
-1. Install dependencies
-   ```bash
-   npm install
-   ```
-2. Run test suite
-   ```bash
-   npm test
-   ```
-3. Expected result:
-   - 3 tests pass
-   - 0 failures
-4. Manual validation (CLI)
-   ```bash
-   npm start -- "A community app for beginner coders"
-   ```
-5. Confirm output includes:
-   - an actionable `perfectPrompt`
-   - at least 5 stack items
-   - ordered steps
-   - free/pro monetization details
-
-## Project structure
-
-```text
-.
-├── src/
-│   ├── index.js      # Core generation logic
-│   └── cli.js        # CLI entrypoint
-├── test/
-│   └── generator.test.js
-├── .gitignore
-├── package.json
-└── README.md
-```
-
----
-
-## 🇫🇷 Section française (README FR dans le README global EN)
-
-### Objectif
-Transformer une phrase décrivant une app en:
-- un prompt très exploitable pour Cursor/Lovable/Bolt,
-- une stack recommandée,
-- des étapes dans le bon ordre,
-- un plan de monétisation (gratuit avec pub, pro à 7€/mois).
-
-### Lancer le projet
-```bash
-npm install
-npm start -- "Une app qui aide les étudiants à réviser avec des quiz"
-```
-
-### Tester rapidement
-```bash
-npm test
-```
-
-Résultat attendu: tous les tests passent.
-
-### Ce qui est réellement codé
-- Génération du prompt final
-- Recommandation de stack selon le type d’idée
-- Étapes d’implémentation ordonnées
-- Bloc monétisation Free/Pro
-- Tests automatisés
-
-## Notes
-
-- This starter is intentionally lightweight and framework-agnostic at runtime (plain Node.js).
-- You can wrap `generateVibeStarter()` into an API (Express/Fastify/Next route) as a next step.
+- Keywords match inside words: "An email reminder for my garden" gets the AI stack because "email" contains "ai".
+- The audience (beginners) and the pricing in the prompt (free with ads, or 7 € per month) are fixed in the code.
+- The eight build steps are the same for every idea, and the prompt is in English.
